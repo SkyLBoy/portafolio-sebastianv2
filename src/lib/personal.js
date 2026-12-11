@@ -33,5 +33,43 @@ export const PERSONAL = {
       kind: "course",
       date: "2026-12-11",
     },
+    {
+      id: "introduction-to-agent-skills",
+      title: {
+        es: "Introducción a las habilidades de agentes",
+        en: "Introduction to agent skills",
+      },
+      issuer: "Anthropic · Claude Academy",
+      kind: "badge",
+      date: "2026-08-03",
+      credentialUrl: "https://academy.claude.com/verify/024245f09c83957405c89c49295e2ed6",
+    },
+    {
+      id: "claude-code-in-action",
+      title: {
+        es: "Claude Code en acción",
+        en: "Claude Code in action",
+      },
+      issuer: "Anthropic · Claude Academy",
+      kind: "badge",
+      date: "2026-08-03",
+      credentialUrl: "https://academy.claude.com/verify/6f26eccbad355ff31a0dc3e86bd54812",
+    },
+    {
+      id: "claude-code-101",
+      title: { es: "Claude Code 101", en: "Claude Code 101" },
+      issuer: "Anthropic · Claude Academy",
+      kind: "badge",
+      date: "2026-08-03",
+      credentialUrl: "https://academy.claude.com/verify/56098b75d922cee3425aad5058489e95",
+    },
+    {
+      id: "claude-101",
+      title: { es: "Claude 101", en: "Claude 101" },
+      issuer: "Anthropic · Claude Academy",
+      kind: "badge",
+      date: "2026-07-31",
+      credentialUrl: "https://academy.claude.com/verify/bbf0bc35b4b8db8e3afbc396076a0469",
+    },
   ],
 };
