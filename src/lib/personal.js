@@ -10,4 +10,26 @@ export const PERSONAL = {
   github: "https://github.com/SkyLBoy",
   cvUrl: process.env.PUBLIC_URL + "/assets/cv-sebastian-calderon.pdf",
   photoUrl: process.env.PUBLIC_URL + "/assets/profile.png",
+  certificates: [
+    {
+      id: "intro-cybersecurity",
+      title: {
+        es: "Introducción a Ciberseguridad",
+        en: "Introduction to Cybersecurity",
+      },
+      issuer: "Cisco",
+      kind: "badge",
+      date: "2026-12-11",
+    },
+    {
+      id: "intro-packet-tracer",
+      title: {
+        es: "Introducción a Cisco Packet Tracer",
+        en: "Introduction to Cisco Packet Tracer",
+      },
+      issuer: "Cisco Networking Academy",
+      kind: "course",
+      date: "2026-12-11",
+    },
+  ],
 };

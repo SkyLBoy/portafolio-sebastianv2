@@ -7,6 +7,7 @@ import Navbar from "@/components/portfolio/Navbar";
 import Hero from "@/components/portfolio/Hero";
 import About from "@/components/portfolio/About";
 import Skills from "@/components/portfolio/Skills";
+import Certificates from "@/components/portfolio/Certificates";
 import Projects from "@/components/portfolio/Projects";
 import Experience from "@/components/portfolio/Experience";
 import Contact from "@/components/portfolio/Contact";
@@ -25,6 +26,7 @@ function App() {
               <About />
               <Experience />
               <Skills />
+              <Certificates />
               <Contact />
             </main>
             <Footer />

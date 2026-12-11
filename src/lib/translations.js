@@ -6,6 +6,7 @@ export const translations = {
       skills: "Habilidades",
       projects: "Proyectos",
       experience: "Experiencia",
+      certificates: "Credenciales",
       contact: "Contacto",
       downloadCV: "Descargar CV",
       menu: "Menú",
@@ -462,8 +463,16 @@ export const translations = {
         "Orientación a resultados medibles y al usuario final.",
       ],
     },
+    certificates: {
+      overline: "05 · Formación continua",
+      title: "Cursos y credenciales",
+      empty: "Aún no hay cursos ni credenciales publicados.",
+      badge: "Insignia digital",
+      course: "Curso completado",
+      viewCredential: "Ver credencial",
+    },
     contact: {
-      overline: "05 · Contacto",
+      overline: "06 · Contacto",
       title: "Conversemos",
       lead:
         "Disponible para oportunidades en infraestructura TI, redes empresariales y automatización, tanto presenciales como remotas.",
@@ -492,6 +501,7 @@ export const translations = {
       skills: "Skills",
       projects: "Projects",
       experience: "Experience",
+      certificates: "Credentials",
       contact: "Contact",
       downloadCV: "Download CV",
       menu: "Menu",
@@ -948,8 +958,16 @@ export const translations = {
         "Outcome-driven, focused on the end user.",
       ],
     },
+    certificates: {
+      overline: "05 · Continuing education",
+      title: "Courses and credentials",
+      empty: "No courses or credentials have been published yet.",
+      badge: "Digital badge",
+      course: "Completed course",
+      viewCredential: "View credential",
+    },
     contact: {
-      overline: "05 · Contact",
+      overline: "06 · Contact",
       title: "Let's talk",
       lead:
         "Available for opportunities in IT infrastructure, enterprise networks and automation, both on-site and remote.",

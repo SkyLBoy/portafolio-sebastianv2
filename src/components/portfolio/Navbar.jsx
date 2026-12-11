@@ -37,6 +37,7 @@ const Navbar = () => {
     { id: "about", label: t("nav.about") },
     { id: "experience", label: t("nav.experience") },
     { id: "skills", label: t("nav.specializations") },
+    { id: "certificates", label: t("nav.certificates") },
     { id: "contact", label: t("nav.contact") },
   ];
 
@@ -77,7 +78,7 @@ const Navbar = () => {
           </span>
         </button>
 
-        <nav className="hidden lg:flex items-center gap-1">
+        <nav className="hidden xl:flex items-center gap-1">
           {links.map((l) => (
             <button
               key={l.id}
@@ -128,7 +129,7 @@ const Navbar = () => {
             ref={menuButtonRef}
             aria-expanded={open}
             aria-controls="mobile-navigation"
-            className="lg:hidden inline-flex items-center justify-center w-10 h-10 border border-[var(--border)] text-[var(--text-secondary)]"
+            className="xl:hidden inline-flex items-center justify-center w-10 h-10 border border-[var(--border)] text-[var(--text-secondary)]"
             aria-label={t(open ? "nav.closeMenu" : "nav.openMenu")}
           >
             {open ? <X size={18} /> : <Menu size={18} />}
@@ -141,7 +142,7 @@ const Navbar = () => {
           id="mobile-navigation"
           aria-label={t("nav.menu")}
           data-testid="mobile-menu"
-          className="lg:hidden border-t border-[var(--border)] bg-[var(--bg)]"
+          className="xl:hidden border-t border-[var(--border)] bg-[var(--bg)]"
         >
           <div className="container-x py-4 flex flex-col">
             {links.map((l) => (

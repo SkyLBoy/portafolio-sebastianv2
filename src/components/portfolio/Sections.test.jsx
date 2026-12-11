@@ -4,6 +4,7 @@ import Experience from "./Experience";
 import Skills from "./Skills";
 import Contact from "./Contact";
 import Projects from "./Projects";
+import Certificates from "./Certificates";
 import { translations } from "../../lib/translations";
 import { PERSONAL } from "../../lib/personal";
 
@@ -91,6 +92,21 @@ describe("Experiencia, especialidades y contacto", () => {
       expect(target).not.toBe(null);
       expect(target.closest("#additional-projects")).toBe(null);
     });
+  });
+
+  it.each([
+    ["es", "Introducción a Ciberseguridad", "Insignia digital", "Curso completado", "11 de diciembre de 2026"],
+    ["en", "Introduction to Cybersecurity", "Digital badge", "Completed course", "December 11, 2026"],
+  ])("distingue la insignia del curso y localiza la fecha en %s", (language, title, badge, course, date) => {
+    mockLanguage = language;
+    render(<Certificates />);
+    const [cybersecurity, packetTracer] = container.querySelectorAll("#certificates li");
+    expect(cybersecurity.querySelector("h3").textContent).toBe(title);
+    expect(cybersecurity.textContent).toContain(badge);
+    expect(packetTracer.textContent).toContain("Cisco Packet Tracer");
+    expect(packetTracer.textContent).toContain(course);
+    expect(cybersecurity.querySelector("time").textContent).toBe(date);
+    expect(packetTracer.querySelector("time").dateTime).toBe("2026-12-11");
   });
 
   it.each(["es", "en"])("copia el correo y anuncia el resultado en %s", async language => {
