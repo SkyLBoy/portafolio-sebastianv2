@@ -55,7 +55,7 @@ const Contact = () => {
   ];
 
   return (
-    <section id="contact" data-testid="contact-section" className="section-y relative">
+    <section id="contact" data-testid="contact-section" className="section-y relative bg-[var(--section-base)]">
       <div className="container-x">
         <SectionHeader
           overline={t("contact.overline")}

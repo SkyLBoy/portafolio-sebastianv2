@@ -107,6 +107,12 @@ describe("Experiencia, especialidades y contacto", () => {
     expect(packetTracer.textContent).toContain(course);
     expect(cybersecurity.querySelector("time").textContent).toBe(date);
     expect(packetTracer.querySelector("time").dateTime).toBe("2026-12-11");
+    const badgeImage = cybersecurity.querySelector("img");
+    expect(badgeImage.closest("a").getAttribute("href")).toBe(badgeImage.getAttribute("src"));
+    expect(cybersecurity.querySelector('a[href$="/public_url"]').textContent).toBe(
+      translations[language].certificates.viewCredential
+    );
+    expect(packetTracer.querySelector("img")).toBe(null);
   });
 
   it.each(["es", "en"])("copia el correo y anuncia el resultado en %s", async language => {

@@ -46,7 +46,7 @@ const About = () => {
   const strengths = t("about.strengths");
 
   return (
-    <section id="about" data-testid="about-section" className="section-y relative">
+    <section id="about" data-testid="about-section" className="section-y relative bg-[var(--section-base)]">
       <div className="container-x">
         <SectionHeader
           overline={t("about.overline")}

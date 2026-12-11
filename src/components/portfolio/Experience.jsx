@@ -42,7 +42,7 @@ const Experience = () => {
   const jobs = t("experience.jobs");
 
   return (
-    <section id="experience" data-testid="experience-section" className="section-y relative">
+    <section id="experience" data-testid="experience-section" className="section-y relative bg-[var(--section-alt)]">
       <div className="container-x">
         <SectionHeader
           overline={t("experience.overline")}

@@ -8,6 +8,8 @@
     --bg: #fafafa;
     --surface: #ffffff;
     --surface-alt: #f3f4f6;
+    --section-base: #f8fafc;
+    --section-alt: #edf2f8;
     --text-primary: #0f172a;
     --text-secondary: #475569;
     --text-muted: #64748b;
@@ -55,6 +57,8 @@
     --bg: #050505;
     --surface: #111111;
     --surface-alt: #1a1a1a;
+    --section-base: #0c1118;
+    --section-alt: #151e2a;
     --text-primary: #f8fafc;
     --text-secondary: #94a3b8;
     --text-muted: #64748b;
@@ -158,7 +162,7 @@
   }
 
   .section-y {
-    @apply py-20 md:py-28 lg:py-32;
+    @apply py-16 md:py-24 lg:py-28;
   }
 
   .hero-section {

@@ -20,6 +20,8 @@ export const PERSONAL = {
       issuer: "Cisco",
       kind: "badge",
       date: "2026-12-11",
+      badgeImageUrl: "https://images.credly.com/images/af8c6b4e-fc31-47c4-8dcb-eb7a2065dc5b/I2CS__1_.png",
+      credentialUrl: "https://www.credly.com/badges/9e36a49a-c98d-43b8-a01d-4d45b039e958/public_url",
     },
     {
       id: "intro-packet-tracer",

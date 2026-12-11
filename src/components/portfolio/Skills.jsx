@@ -25,7 +25,7 @@ const Skills = () => {
   const groups = t("skills.groups");
 
   return (
-    <section id="skills" data-testid="skills-section" className="section-y relative">
+    <section id="skills" data-testid="skills-section" className="section-y relative bg-[var(--section-base)]">
       <div className="container-x">
         <SectionHeader
           overline={t("skills.overline")}

@@ -13,7 +13,7 @@ const Certificates = () => {
   });
 
   return (
-    <section id="certificates" className="section-y relative">
+    <section id="certificates" className="section-y relative bg-[var(--section-alt)]">
       <div className="container-x">
         <SectionHeader
           overline={t("certificates.overline")}
@@ -22,7 +22,9 @@ const Certificates = () => {
 
         {certificates.length ? (
           <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-14">
-            {certificates.map(({ id, title, issuer, kind, date, credentialUrl }) => {
+            {certificates.map(({
+              id, title, issuer, kind, date, badgeImageUrl, credentialUrl, certificatePdfUrl,
+            }) => {
               const Icon = kind === "badge" ? Award : BookOpen;
               const name = title[lang];
 
@@ -43,6 +45,18 @@ const Certificates = () => {
                     <span className="chip">{t(`certificates.${kind}`)}</span>
                     <time dateTime={date}>{dateFormat.format(new Date(date))}</time>
                   </div>
+                  {badgeImageUrl && (
+                    <a
+                      href={badgeImageUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-5 flex w-fit flex-col items-center gap-2 text-sm text-[var(--accent)] underline underline-offset-4"
+                      aria-label={`${t("certificates.viewBadge")} · ${name}`}
+                    >
+                      <img src={badgeImageUrl} alt="" width="120" height="120" loading="lazy" className="object-contain" />
+                      {t("certificates.viewBadge")}
+                    </a>
+                  )}
                   {credentialUrl && (
                     <a
                       href={credentialUrl}
@@ -50,6 +64,17 @@ const Certificates = () => {
                       className="inline-block mt-4 py-1 text-sm text-[var(--accent)] underline underline-offset-4"
                     >
                       {t("certificates.viewCredential")}
+                    </a>
+                  )}
+                  {certificatePdfUrl && (
+                    <a
+                      href={certificatePdfUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${t("certificates.viewCertificate")} · ${name}`}
+                      className="block w-fit mt-4 py-1 text-sm text-[var(--accent)] underline underline-offset-4"
+                    >
+                      {t("certificates.viewCertificate")}
                     </a>
                   )}
                 </li>

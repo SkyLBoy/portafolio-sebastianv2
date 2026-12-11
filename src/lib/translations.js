@@ -470,6 +470,8 @@ export const translations = {
       badge: "Insignia digital",
       course: "Curso completado",
       viewCredential: "Ver credencial",
+      viewBadge: "Ampliar insignia",
+      viewCertificate: "Ver certificado (PDF)",
     },
     contact: {
       overline: "06 · Contacto",
@@ -965,6 +967,8 @@ export const translations = {
       badge: "Digital badge",
       course: "Completed course",
       viewCredential: "View credential",
+      viewBadge: "Enlarge badge",
+      viewCertificate: "View certificate (PDF)",
     },
     contact: {
       overline: "06 · Contact",
