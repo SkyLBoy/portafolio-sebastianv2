@@ -1,5 +1,5 @@
 import React from "react";
-import { Award, BookOpen } from "lucide-react";
+import { ArrowUpRight, Award, BookOpen, FileText } from "lucide-react";
 import { useLang } from "@/contexts/LanguageContext";
 import { PERSONAL } from "@/lib/personal";
 import { SectionHeader } from "./About";
@@ -7,6 +7,12 @@ import { SectionHeader } from "./About";
 const Certificates = () => {
   const { lang, t } = useLang();
   const { certificates } = PERSONAL;
+  const groups = new Map();
+  for (const certificate of certificates) {
+    const provider = certificate.provider ?? certificate.issuer;
+    if (!groups.has(provider)) groups.set(provider, []);
+    groups.get(provider).push(certificate);
+  }
   const dateFormat = new Intl.DateTimeFormat(lang === "es" ? "es-MX" : "en-US", {
     dateStyle: "long",
     timeZone: "UTC",
@@ -20,67 +26,74 @@ const Certificates = () => {
           title={t("certificates.title")}
         />
 
-        {certificates.length ? (
-          <ul className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-14">
-            {certificates.map(({
-              id, title, issuer, kind, date, badgeImageUrl, credentialUrl, certificatePdfUrl,
-            }) => {
-              const Icon = kind === "badge" ? Award : BookOpen;
-              const name = title[lang];
+        {groups.size ? (
+          <div className="mt-8 grid gap-5 md:mt-10">
+            {[...groups].map(([provider, entries]) => (
+              <div key={provider} className="rounded-2xl border border-[var(--panel-border)] bg-[var(--panel-bottom)]">
+                <h3 className="px-4 py-3 font-heading text-sm font-semibold text-[var(--text-primary)] sm:px-6">
+                  {provider}
+                </h3>
+                <ul className="grid gap-px border-t border-[var(--panel-border)] bg-[var(--panel-border)] rounded-b-2xl sm:grid-cols-2">
+                  {entries.map(({
+                    id, title, issuer, kind, date, badgeImageUrl, credentialUrl, certificatePdfUrl,
+                  }) => {
+                    const Icon = kind === "badge" ? Award : BookOpen;
+                    const name = title[lang];
 
-              return (
-                <li key={id} className="card-tech p-6 md:p-7">
-                  <div className="flex items-center gap-3">
-                    <span className="inline-flex items-center justify-center card-icon w-11 h-11 shrink-0">
-                      <Icon size={16} aria-hidden="true" />
-                    </span>
-                    <div>
-                      <h3 className="font-heading font-semibold text-base tracking-tight">
-                        {name}
-                      </h3>
-                      <p className="text-sm text-[var(--text-secondary)]">{issuer}</p>
-                    </div>
-                  </div>
-                  <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-[var(--text-secondary)]">
-                    <span className="chip">{t(`certificates.${kind}`)}</span>
-                    <time dateTime={date}>{dateFormat.format(new Date(date))}</time>
-                  </div>
-                  {badgeImageUrl && (
-                    <a
-                      href={badgeImageUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-5 flex w-fit flex-col items-center gap-2 text-sm text-[var(--accent)] underline underline-offset-4"
-                      aria-label={`${t("certificates.viewBadge")} · ${name}`}
-                    >
-                      <img src={badgeImageUrl} alt="" width="120" height="120" loading="lazy" className="object-contain" />
-                      {t("certificates.viewBadge")}
-                    </a>
-                  )}
-                  {credentialUrl && (
-                    <a
-                      href={credentialUrl}
-                      aria-label={`${t("certificates.viewCredential")} · ${name}`}
-                      className="inline-block mt-4 py-1 text-sm text-[var(--accent)] underline underline-offset-4"
-                    >
-                      {t("certificates.viewCredential")}
-                    </a>
-                  )}
-                  {certificatePdfUrl && (
-                    <a
-                      href={certificatePdfUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${t("certificates.viewCertificate")} · ${name}`}
-                      className="block w-fit mt-4 py-1 text-sm text-[var(--accent)] underline underline-offset-4"
-                    >
-                      {t("certificates.viewCertificate")}
-                    </a>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
+                    return (
+                      <li key={id} className="credential-row grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-start gap-3 bg-[var(--panel-top)] p-4 sm:gap-4 sm:px-6">
+                        {badgeImageUrl ? (
+                          <a
+                            href={badgeImageUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="credential-thumbnail inline-flex rounded-lg"
+                            aria-label={`${t("certificates.viewBadge")} · ${name}`}
+                            title={t("certificates.viewBadge")}
+                          >
+                            <img src={badgeImageUrl} alt="" width="48" height="48" loading="lazy" className="rounded-lg object-contain" />
+                          </a>
+                        ) : (
+                          <span className="card-icon inline-flex h-12 w-12 items-center justify-center">
+                            <Icon size={19} aria-hidden="true" />
+                          </span>
+                        )}
+                        <div className="min-w-0">
+                          <h4 className="break-words font-heading text-base font-semibold leading-snug tracking-tight">
+                            {name}
+                          </h4>
+                          {issuer !== provider && (
+                            <p className="mt-1 text-sm text-[var(--text-secondary)]">{issuer}</p>
+                          )}
+                          <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                            <span className="font-medium">{t(`certificates.${kind}`)}</span>
+                            <span aria-hidden="true" className="h-1 w-1 rounded-full bg-current opacity-60" />
+                            <time dateTime={date}>{dateFormat.format(new Date(date))}</time>
+                          </div>
+                          {(credentialUrl || certificatePdfUrl) && (
+                            <div className="mt-2 flex flex-wrap gap-x-4">
+                              {credentialUrl && (
+                                <a href={credentialUrl} className="credential-action" aria-label={`${t("certificates.viewCredential")} · ${name}`}>
+                                  {t("certificates.viewCredential")}
+                                  <ArrowUpRight size={14} aria-hidden="true" />
+                                </a>
+                              )}
+                              {certificatePdfUrl && (
+                                <a href={certificatePdfUrl} target="_blank" rel="noopener noreferrer" className="credential-action" aria-label={`${t("certificates.viewCertificate")} · ${name}`}>
+                                  {t("certificates.viewCertificate")}
+                                  <FileText size={14} aria-hidden="true" />
+                                </a>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
         ) : (
           <p className="card-tech flex items-center gap-3 mt-8 p-6 max-w-3xl text-sm text-[var(--text-secondary)]">
             <Award size={20} className="shrink-0 text-[var(--accent)]" aria-hidden="true" />

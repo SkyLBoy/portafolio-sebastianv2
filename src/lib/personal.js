@@ -30,6 +30,7 @@ export const PERSONAL = {
         en: "Introduction to Cisco Packet Tracer",
       },
       issuer: "Cisco Networking Academy",
+      provider: "Cisco",
       kind: "course",
       date: "2026-12-11",
     },

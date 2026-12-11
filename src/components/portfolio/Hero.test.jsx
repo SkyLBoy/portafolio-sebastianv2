@@ -42,9 +42,9 @@ describe("Hero", () => {
     renderHero();
     expect(container.querySelector('[data-testid="hero-name"]').textContent).toBe(PERSONAL.name);
     expect(container.querySelectorAll("h1")).toHaveLength(1);
-    expect(container.querySelector("h1").textContent).toBe("Infraestructura TI y automatización");
+    expect(container.querySelector("h1").textContent).toBe("Infraestructura IT | Ingeniero en Software");
     expect(container.querySelector('[data-testid="hero-description"]').textContent).toBe(
-      "Soy ingeniero en Software. Administro redes empresariales y desarrollo herramientas que simplifican la operación tecnológica"
+      "Administro redes empresariales y desarrollo herramientas que simplifican la operación diaria. Automatizo tareas repetitivas y documento procesos para facilitar el soporte técnico."
     );
     expect(timeout).not.toHaveBeenCalled();
   });
@@ -82,7 +82,7 @@ describe("Hero", () => {
   it("mantiene la portada traducida sin alterar el nombre", () => {
     mockLanguage = "en";
     renderHero();
-    expect(container.querySelector("h1").textContent).toBe("IT infrastructure and automation");
+    expect(container.querySelector("h1").textContent).toBe("IT Infrastructure | Software Engineer");
     expect(container.querySelector('[data-testid="hero-name"]').textContent).toBe(PERSONAL.name);
     expect(container.querySelector('[data-testid="hero-projects-btn"]').textContent).toBe("View projects");
   });

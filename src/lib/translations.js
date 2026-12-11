@@ -21,11 +21,11 @@ export const translations = {
       overline: "Software Engineer · IT Infrastructure",
       greeting: "Hola, soy",
       name: "Sebastián",
-      title: "Infraestructura TI y automatización",
+      title: "Infraestructura IT | Ingeniero en Software",
       tagline:
         "Desarrollo de Software · Redes Empresariales · Automatización · Infraestructura TI · Documentación Técnica",
       description:
-        "Soy ingeniero en Software. Administro redes empresariales y desarrollo herramientas que simplifican la operación tecnológica",
+        "Administro redes empresariales y desarrollo herramientas que simplifican la operación diaria. Automatizo tareas repetitivas y documento procesos para facilitar el soporte técnico.",
       ctaCV: "Descargar CV",
       ctaContact: "Contactar",
       ctaProjects: "Ver proyectos",
@@ -518,11 +518,11 @@ export const translations = {
       overline: "Software Engineer · IT Infrastructure",
       greeting: "Hi, I'm",
       name: "Sebastián",
-      title: "IT infrastructure and automation",
+      title: "IT Infrastructure | Software Engineer",
       tagline:
         "Software Development · Enterprise Networks · Automation · IT Infrastructure · Technical Documentation",
       description:
-        "I'm a Software Engineer. I manage enterprise networks and develop tools that simplify technology operations.",
+        "I manage enterprise networks and build tools that simplify day-to-day operations. I automate repetitive tasks and document processes to make technical support easier.",
       ctaCV: "Download CV",
       ctaContact: "Get in touch",
       ctaProjects: "View projects",

@@ -101,7 +101,7 @@ describe("Experiencia, especialidades y contacto", () => {
     mockLanguage = language;
     render(<Certificates />);
     const [cybersecurity, packetTracer] = container.querySelectorAll("#certificates li");
-    expect(cybersecurity.querySelector("h3").textContent).toBe(title);
+    expect(cybersecurity.querySelector("h4").textContent).toBe(title);
     expect(cybersecurity.textContent).toContain(badge);
     expect(packetTracer.textContent).toContain("Cisco Packet Tracer");
     expect(packetTracer.textContent).toContain(course);
